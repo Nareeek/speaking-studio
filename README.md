@@ -1,3 +1,7 @@
+[Play Speaking Studio](https://speaking-studio.valiantcomet32.chatgpt.site) · [Download the full source](./speaking-studio.zip)
+
+Extract `speaking-studio.zip` and open the enclosed `speaking-studio` folder before running the commands below. The archive includes the web app, Rust and C++ source, WebAssembly binaries, tests, artwork, and all 90 audio clips.
+
 # Speaking Studio
 
 An English speaking journey with 12 lessons, listening, phrase building, grammar duels, flashcards and a speaking journal.
