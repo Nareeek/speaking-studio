@@ -9,10 +9,11 @@ Phase 0 audit, 26 December 2026. "Verified" means it was run in Chromium against
 - All 90 audio clips decode and contain sound.
 - Light and dark themes, with no horizontal overflow at 384 px or 1440 px.
 - The Rust and C++ modules rebuild from source and pass their tests.
+- On the live site: `/api/studio` answers 401 to a forged `oai-authenticated-user-id` header, and sign-in redirects to OpenAI's login page.
 
 ## Not verified
 
-- Real sign-in and account saving on the live site.
+- A completed sign-in and account saving on the live site.
 - A real microphone, dictation, and Android or Windows devices.
 - Where the audio clips and artwork came from, and their licences.
 
