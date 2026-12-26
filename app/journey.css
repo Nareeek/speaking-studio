@@ -1,0 +1,464 @@
+.backhome {
+  display: block;
+  padding: 12px 22px;
+  background: #e5f4e6;
+}
+.journey {
+  --base: #101d20;
+  --panel: #192b2e;
+  --edge: #304346;
+  --fg: #f9f6e9;
+  --sub: #b4c6c4;
+  --accent: #ffcf80;
+  --tint: #38290e;
+  background: var(--base);
+  color: var(--fg);
+  min-height: 100vh;
+  font:
+    16px/1.5 system-ui,
+    sans-serif;
+}
+.journey.light {
+  --base: #f1f5f5;
+  --panel: white;
+  --edge: #ccdadb;
+  --fg: #132c30;
+  --sub: #496367;
+  --accent: #955316;
+  --tint: white;
+}
+.journey.Jade {
+  --accent: #82e3bc;
+  --tint: #113e31;
+}
+.journey.Violet {
+  --accent: #cfb6ff;
+  --tint: #352551;
+}
+.journey.light.Jade {
+  --accent: #17654d;
+  --tint: white;
+}
+.journey.light.Violet {
+  --accent: #6340ac;
+  --tint: white;
+}
+.qwrap {
+  max-width: 1150px;
+  margin: auto;
+  padding: 0 30px;
+}
+.journey header {
+  border-bottom: 1px solid var(--edge);
+  background: var(--panel);
+}
+.journey button,
+.journey header a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 12px;
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  padding: 11px 17px;
+  font-size: 0.94rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--fg);
+  min-height: 44px;
+}
+.journey button:hover:enabled,
+.journey header a:hover {
+  border-color: var(--accent);
+  filter: brightness(1.1);
+}
+.journey .bar,
+.journey .split,
+.journey .row,
+.journey nav,
+.journey footer,
+.journey .sound,
+.journey .duel {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.journey .bar {
+  min-height: 78px;
+  gap: 16px;
+}
+.journey .bar button {
+  border: 0;
+  background: none;
+  padding: 8px;
+  color: var(--sub);
+}
+.journey .bar .brandq {
+  font:
+    bold 1.42rem Georgia,
+    serif;
+  letter-spacing: -0.04em;
+  color: var(--fg);
+  padding-left: 0;
+}
+.journey .brandq svg,
+.journey .stats svg,
+.journey .bar button[aria-current],
+.journey a,
+.journey strong {
+  color: var(--accent);
+}
+.journey nav {
+  margin: auto;
+  gap: 20px;
+}
+.journey main {
+  padding-top: 30px;
+  padding-bottom: 32px;
+}
+.vista {
+  border-radius: 24px;
+  background:
+    linear-gradient(90deg, #071316e6, transparent 85%),
+    url(/art/observatory.webp) center/cover;
+  color: #fff;
+  min-height: 325px;
+  display: flex;
+  align-items: center;
+  padding: 42px 48px;
+}
+.vista > div {
+  max-width: 490px;
+}
+.journey .eyebrow {
+  color: #ffdb9f;
+  font-size: 0.9rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+}
+.journey h1,
+.journey h2 {
+  font:
+    normal clamp(2rem, 4vw, 3.2rem)/1.04 Georgia,
+    serif;
+  letter-spacing: -0.035em;
+  margin: 12px 0;
+}
+.journey h2 {
+  font-size: 1.9rem;
+  margin: 20px 0;
+}
+.journey p {
+  margin: 14px 0;
+  color: var(--sub);
+  overflow-wrap: anywhere;
+}
+.journey .vista p {
+  max-width: 410px;
+  color: #f1f5ec;
+  font-size: 1.06rem;
+  margin: 17px 0 23px;
+}
+.journey .gold {
+  background: var(--accent);
+  color: var(--tint);
+  border: 0;
+  font-weight: 750;
+  padding: 14px 24px;
+}
+.journey .vista .gold {
+  background: #ffcf80;
+  color: #30200e;
+}
+.stats,
+.journey .panel {
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: 18px;
+  padding: 23px;
+  margin: 20px 0;
+}
+.journey .stats {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  gap: 5%;
+  padding: 14px 22px;
+}
+.journey .portrait {
+  padding: 0;
+  border: 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+  max-width: 200px;
+}
+.journey .portrait img,
+.journey .duel img {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+}
+.journey small {
+  display: block;
+  font-size: 0.87rem;
+  color: var(--sub);
+  font-weight: 450;
+}
+.journey .split,
+.journey footer,
+.journey .duel {
+  justify-content: space-between;
+}
+.journey progress {
+  width: 100%;
+  height: 8px;
+  appearance: none;
+  border: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--edge);
+  accent-color: var(--accent);
+}
+.journey progress::-webkit-progress-bar {
+  background: var(--edge);
+}
+.journey progress::-webkit-progress-value {
+  background: var(--accent);
+  border-radius: 8px;
+}
+.journey .map {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.journey .map button {
+  justify-content: start;
+  text-align: left;
+  gap: 14px;
+  padding: 19px 16px;
+  line-height: 1.55;
+}
+.journey .map button:disabled {
+  opacity: 0.76;
+}
+.journey .map i {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--edge);
+  height: 36px;
+  width: 36px;
+  flex-shrink: 0;
+  font-style: normal;
+}
+.journey .map .now {
+  border-color: var(--accent);
+}
+.journey .map .now i {
+  color: var(--tint);
+  background: var(--accent);
+}
+.journey footer {
+  font-size: 0.9rem;
+  color: var(--sub);
+  margin-top: 30px;
+}
+.journey .play {
+  max-width: 750px;
+  margin: 0 auto;
+  padding: clamp(18px, 4vw, 40px);
+}
+.journey .play h1 {
+  font-size: 2.25rem;
+  margin-top: 22px;
+}
+.journey .choice,
+.journey .face {
+  display: flex;
+  width: 100%;
+  margin: 10px 0;
+  text-align: left;
+  justify-content: start;
+  padding: 16px;
+  background: var(--base);
+}
+.journey .face {
+  min-height: 210px;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  font: 1.8rem Georgia;
+}
+.journey .choice.good {
+  border-color: #5ac580;
+}
+.journey .choice.bad {
+  border-color: #e08867;
+}
+.journey .tray,
+.journey .coach {
+  border-radius: 14px;
+  margin: 18px 0;
+  background: var(--base);
+  padding: 14px;
+  min-height: 84px;
+}
+.journey .tray button {
+  margin: 3px;
+}
+.journey .duel {
+  margin: 24px 0;
+  background: var(--base);
+  padding: 16px;
+  border-radius: 14px;
+  text-align: center;
+}
+.journey .duel p {
+  margin: 3px 0;
+  font-size: 0.88rem;
+}
+.journey .duel img {
+  width: clamp(56px, 13vw, 112px);
+  height: clamp(56px, 13vw, 112px);
+}
+.journey summary {
+  cursor: pointer;
+  color: var(--accent);
+  padding: 12px 0;
+}
+.journey details {
+  margin: 10px 0;
+  border-block: 1px solid var(--edge);
+}
+.journey audio,
+.journey video {
+  max-width: 100%;
+}
+.journey .sound audio {
+  flex: 1;
+  min-width: 150px;
+}
+.journey .sound,
+.journey .row {
+  margin: 14px 0;
+}
+.journey textarea,
+.journey input:not([type="radio"]),
+.journey .timer-box,
+.journey blockquote {
+  background: var(--base);
+  color: var(--fg);
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  padding: 13px;
+  margin: 12px 0;
+  max-width: 100%;
+}
+.journey .fine {
+  color: var(--sub);
+}
+.journey .heroes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 25px 0;
+}
+.journey .heroes label {
+  cursor: pointer;
+  text-transform: capitalize;
+}
+.journey .heroes img {
+  display: block;
+  width: 100%;
+  border-radius: 14px;
+  margin-bottom: 9px;
+}
+.journey label:has(:checked) img {
+  outline: 3px solid var(--accent);
+}
+.journey input {
+  accent-color: var(--accent);
+}
+.journey [hidden] {
+  display: none;
+}
+@media (max-width: 840px) {
+  .journey nav {
+    order: 4;
+    width: 100%;
+    justify-content: space-between;
+    gap: 0;
+  }
+  .journey .bar {
+    padding-top: 10px;
+    gap: 4px;
+  }
+  .journey .theme {
+    margin-left: auto;
+  }
+  .journey .map {
+    grid-template-columns: 1fr 1fr;
+  }
+  .journey .stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .journey .bar .brandq {
+    font-size: 1.22rem;
+  }
+}
+@media (max-width: 580px) {
+  .qwrap {
+    padding-inline: 14px;
+  }
+  .journey main {
+    padding-top: 16px;
+  }
+  .journey .map {
+    grid-template-columns: 1fr;
+  }
+  .vista {
+    padding: 24px 20px;
+    min-height: 390px;
+    align-items: end;
+    background:
+      linear-gradient(0deg, #071419 0%, #091619cf 51%, transparent 100%),
+      url(/art/observatory-mobile.webp) center/cover;
+  }
+  .journey .bar button,
+  .journey header a {
+    font-size: 0.86rem;
+    padding: 6px;
+  }
+  .journey .stats {
+    padding: 14px;
+    font-size: 0.89rem;
+  }
+  .journey .stats .split {
+    gap: 2px;
+  }
+  .journey h2 {
+    font-size: 1.5rem;
+  }
+  .journey .heroes {
+    font-size: 0.8rem;
+    gap: 6px;
+  }
+  .journey .duel {
+    padding: 8px;
+    gap: 3px;
+  }
+  .journey .duel img {
+    width: 48px;
+    height: 48px;
+  }
+  .journey .split {
+    gap: 4px;
+  }
+  .journey .sound {
+    gap: 5px;
+  }
+}
