@@ -8,7 +8,7 @@ import {
   streak,
   cardsFor,
   dbLocal,
-  day,
+  rateCard,
   type Game,
   type Engine,
   type Run,
@@ -452,6 +452,15 @@ function Quest({
     </article>
   );
 }
+async function loadAccount(): Promise<Snapshot | "guest" | "unavailable"> {
+  try {
+    const r = await fetch("/api/studio", { cache: "no-store" });
+    if (r.status === 401) return "guest";
+    return r.ok ? ((await r.json()) as Snapshot) : "unavailable";
+  } catch {
+    return "unavailable";
+  }
+}
 export default function Home() {
   const [tab, view] = useState("Journey"),
     [game, setGame] = useState<Game>(fresh),
@@ -467,24 +476,28 @@ export default function Home() {
     [position, index] = useState(0),
     [notice, tell] = useState(""),
     [guest, local] = useState<Game>(),
-    [guestMode, switchGuest] = useState(false);
+    [guestMode, switchGuest] = useState(false),
+    [cloudDown, setCloudDown] = useState(false);
   useEffect(() => {
     theme(localStorage.getItem("theme") !== "light");
     Promise.all([
       loadEngine(),
-      fetch("/api/studio", { cache: "no-store" }),
+      loadAccount(),
       dbLocal<Game>("game").catch(() => undefined),
     ])
-      .then(async ([e, r, g]) => {
+      .then(([e, saved, g]) => {
         eng(e);
         local(g);
-        if (r.ok) {
-          const snapshot = (await r.json()) as Snapshot;
+        if (typeof saved === "object") {
           sign(true);
-          revision(snapshot.revision);
-          setGame(snapshot.state.game ?? fresh);
-        } else if (r.status === 401) setGame(g ?? fresh);
-        else throw Error();
+          revision(saved.revision);
+          setGame(saved.state.game ?? fresh);
+        } else {
+          // Practice must not depend on the account service. When it fails,
+          // play continues with this browser's own progress.
+          setGame(g ?? fresh);
+          setCloudDown(saved === "unavailable");
+        }
         loaded(true);
       })
       .catch(() => error("Could not load your game. Reload to retry."));
@@ -512,28 +525,46 @@ export default function Home() {
     select(u);
     go("Lesson");
   }
-  async function save(next: Game, run?: Run, blob?: Blob | null) {
+  // `change` describes the edit instead of its result, so it can be applied
+  // again to newer progress when another tab or device saved first.
+  async function save(
+    change: (current: Game) => Game,
+    run?: Run,
+    blob?: Blob | null,
+  ) {
     if (busy || !ready) return false;
     lock(true);
     error("");
     try {
       if (account && !guestMode) {
-        const action = run
-          ? { type: "quest", run, revision: rev }
-          : {
-              type: "profile",
-              profile: { ...next, runs: undefined },
-              revision: rev,
-            };
-        const form = new FormData();
-        form.set("action", JSON.stringify(action));
-        if (blob) form.set("audio", blob, "take");
-        const r = await fetch("/api/studio", { method: "POST", body: form });
-        const data = (await r.json()) as Snapshot & { error?: string };
-        if (!r.ok) throw Error(data.error ?? "Could not save.");
+        const post = async (base: Game, revision: number) => {
+          const action = run
+            ? { type: "quest", run, revision }
+            : {
+                type: "profile",
+                profile: { ...change(base), runs: undefined },
+                revision,
+              };
+          const form = new FormData();
+          form.set("action", JSON.stringify(action));
+          if (blob) form.set("audio", blob, "take");
+          return fetch("/api/studio", { method: "POST", body: form });
+        };
+        let r = await post(game, rev);
+        if (r.status === 409) {
+          const latest = await loadAccount();
+          if (typeof latest !== "object")
+            throw Error("Could not reach your account. Try again.");
+          r = await post(latest.state.game ?? fresh, latest.revision);
+        }
+        const data = (await r.json().catch(() => ({}))) as Snapshot & {
+          error?: string;
+        };
+        if (!r.ok) throw Error(data.error ?? "Could not save. Try again.");
         revision(data.revision);
         setGame(data.state.game!);
       } else {
+        const next = change(game);
         if (run && blob) await dbLocal(run.id, blob);
         await dbLocal("game", next);
         setGame(next);
@@ -595,6 +626,13 @@ export default function Home() {
         {err && (
           <p className="panel alert" role="alert">
             {err} <button onClick={() => location.reload()}>Reload</button>
+          </p>
+        )}
+        {cloudDown && (
+          <p className="panel" role="status">
+            Your account could not be loaded. You can keep practising, and new
+            progress is saved in this browser only.{" "}
+            <button onClick={() => location.reload()}>Try again</button>
           </p>
         )}
         {notice && (
@@ -697,7 +735,9 @@ export default function Home() {
               level={level}
               busy={busy}
               save={async (r, b) => {
-                if (await save({ ...game, runs: [...game.runs, r] }, r, b)) {
+                if (
+                  await save((g) => ({ ...g, runs: [...g.runs, r] }), r, b)
+                ) {
                   select(undefined);
                   go("Progress");
                   tell(
@@ -734,24 +774,37 @@ export default function Home() {
                       key={label}
                       disabled={busy || !ready}
                       onClick={async () => {
-                        const n = game.cards[card.key]?.count ?? 0,
-                          days = engine!.review_days(n, i);
+                        const today = yerevanDate(),
+                          result = rateCard(
+                            game.cards[card.key],
+                            i,
+                            today,
+                            engine!.review_days,
+                          ),
+                          days = result.days;
                         if (
-                          await save({
-                            ...game,
+                          !result.scheduled ||
+                          (await save((g) => ({
+                            ...g,
                             cards: {
-                              ...game.cards,
-                              [card.key]: {
-                                due: day(yerevanDate(), days),
-                                count: i ? n + 1 : 0,
-                              },
+                              ...g.cards,
+                              [card.key]: rateCard(
+                                g.cards[card.key],
+                                i,
+                                today,
+                                engine!.review_days,
+                              ).card,
                             },
-                          })
+                          })))
                         ) {
                           index(days && due.length ? 0 : position + 1);
                           show(false);
                           tell(
-                            days
+                            !result.scheduled
+                              ? "Extra practice. This card stays scheduled for " +
+                                  result.card.due +
+                                  "."
+                              : days
                               ? "Next review in " +
                                   days +
                                   " day" +
@@ -781,12 +834,12 @@ export default function Home() {
               e.preventDefault();
               const data = new FormData(e.currentTarget);
               if (
-                await save({
-                  ...game,
+                await save((g) => ({
+                  ...g,
                   name: String(data.get("name")).trim() || "Explorer",
                   hero: data.get("hero") as Game["hero"],
                   color: data.get("color") as Game["color"],
-                })
+                }))
               ) {
                 go("Journey");
                 tell("Hero saved.");

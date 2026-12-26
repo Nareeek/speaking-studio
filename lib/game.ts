@@ -51,6 +51,30 @@ export function streak(runs: Run[]) {
   }
   return n;
 }
+type CardState = Game["cards"][string];
+/**
+ * Applies a flashcard rating (0 again, 1 hard, 2 good, 3 easy).
+ * The interval only grows when a card is recalled on or after its due date.
+ * Early reviews are extra practice: without this check, repeating a card in one
+ * sitting pushed its next review out to 120 days with no evidence of retention.
+ * "Again" always resets the card, because forgetting is evidence at any time.
+ */
+export function rateCard(
+  previous: CardState | undefined,
+  rating: number,
+  today: string,
+  reviewDays: (successes: number, rating: number) => number,
+): { card: CardState; days: number; scheduled: boolean } {
+  if (previous && rating > 0 && previous.due > today)
+    return { card: previous, days: 0, scheduled: false };
+  const successes = previous?.count ?? 0,
+    days = reviewDays(successes, rating);
+  return {
+    card: { due: day(today, days), count: rating ? successes + 1 : 0 },
+    days,
+    scheduled: true,
+  };
+}
 export type Engine = Record<string, (...args: number[]) => number>;
 export async function loadEngine() {
   const parts = await Promise.all(
