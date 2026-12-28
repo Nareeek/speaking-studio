@@ -1,0 +1,326 @@
+[
+  {
+    "id": 1,
+    "title": "Explain a bug you fixed",
+    "topic": "Past simple",
+    "band": "B1",
+    "brief": "Tell a short work story that covers the problem, investigation, fix, and result.",
+    "listen": "Yesterday the checkout page froze. I checked the logs and found a missing value. I fixed the form, then asked a teammate to test it again.",
+    "choices": [
+      "The speaker repaired the form and asked someone to verify it.",
+      "The speaker asked a teammate to look for the original cause.",
+      "The speaker fixed the checkout without looking at the logs."
+    ],
+    "correct": 0,
+    "explain": "The speaker found the cause first. The teammate tested the form after the fix.",
+    "contrast": "“Yesterday I have fixed the form” → “Yesterday I fixed the form.” A finished time such as yesterday takes the past simple.",
+    "build": ["I", "found", "the cause", "after", "I checked", "the logs."],
+    "speak": "Can you walk me through a bug you fixed at work? Speak for 45–60 seconds. Say what went wrong, how you found the cause, and how you checked the result.",
+    "follow": ["What clue helped you narrow down the cause?", "How would you explain the fix to a customer?"],
+    "exam": "TOEFL-style interview practice. In 45 seconds, explain one habit that helps you solve problems. Give an example.",
+    "hy": "Ավարտված դեպքի մասին պատմելիս գործածիր անցյալ պարզ ժամանակը։",
+    "cards": [
+      {"front": "narrow down", "back": "Reduce the number of possible explanations.", "example": "The error message helped me narrow down the cause."},
+      {"front": "find → found → found", "back": "The past simple and past participle of find are both found.", "example": "I found the problem in the last test."},
+      {"front": "rule out", "back": "Decide that a possible cause does not explain the problem.", "example": "We ruled out a network problem."},
+      {"front": "verify", "back": "Check that a result is correct.", "example": "A second test helped us verify the fix."}
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Make a change of plans",
+    "topic": "Phrasal verbs",
+    "band": "B1",
+    "brief": "Use natural phrasal verbs to arrange a meeting and politely change the time.",
+    "listen": "We had to put off our meeting because the client was traveling. I called back this morning and set it up for Friday.",
+    "choices": [
+      "The client canceled the project during the morning call.",
+      "The meeting was postponed and arranged again for Friday.",
+      "The speaker asked the client to travel on Friday."
+    ],
+    "correct": 1,
+    "explain": "Put off means postpone. Set it up means arrange it.",
+    "contrast": "“I set up it for Friday” → “I set it up for Friday.” Place the object pronoun between set and up.",
+    "build": ["We", "put", "the meeting", "off", "until", "Friday."],
+    "speak": "Leave a short voice message to move a meeting or a family visit. Give a reason, offer a new time, and ask for confirmation.",
+    "follow": ["What would you say if the new time was inconvenient?", "How would the message sound if you were calling a close friend?"],
+    "exam": "IELTS-style long turn. Prepare for 30 seconds. Describe a time your plans changed and how you responded. Speak for 60–90 seconds.",
+    "hy": "Եթե առարկան դերանուն է, ասա «set it up»։",
+    "cards": [
+      {"front": "put off", "back": "Move a planned activity to a later time.", "example": "We put the appointment off until Monday."},
+      {"front": "set up", "back": "Arrange a meeting, call, or event.", "example": "I set it up for three in the afternoon."},
+      {"front": "call back", "back": "Return a phone call.", "example": "I can call you back after lunch."},
+      {"front": "work out", "back": "Find a solution or suitable arrangement.", "example": "We worked out a time that suited everyone."}
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Give an honest update",
+    "topic": "Present perfect",
+    "band": "B1–B2",
+    "brief": "Distinguish work completed so far from a particular action at a finished time.",
+    "listen": "I have tested three screens so far. I tested the login screen yesterday. The payment screen is next, so the review is still in progress.",
+    "choices": [
+      "The payment screen was checked yesterday.",
+      "The whole review was finished yesterday.",
+      "Three screens have been checked, and another one is next."
+    ],
+    "correct": 2,
+    "explain": "So far describes progress up to now. Yesterday identifies one finished action.",
+    "contrast": "“We have started on Tuesday” → “We started on Tuesday.” For progress since then, say “We have finished two checks so far.”",
+    "build": ["I", "have", "checked", "three screens", "so", "far."],
+    "speak": "Give a teammate a progress update. Say what you have done so far, mention one action you took yesterday, and name your next step.",
+    "follow": ["Which part has taken the most time?", "What did you do when you noticed a delay?"],
+    "exam": "TOEFL-style interview practice. Describe a skill you have used recently and one occasion when you used it. Speak for 45 seconds.",
+    "hy": "«So far»-ը վերաբերում է մինչև հիմա կատարվածին, իսկ «yesterday»-ը՝ ավարտված օրվան։",
+    "cards": [
+      {"front": "so far", "back": "From the start until now.", "example": "We have received two replies so far."},
+      {"front": "since Monday", "back": "Since introduces the starting point of a period.", "example": "I have worked on this report since Monday."},
+      {"front": "for two weeks", "back": "For introduces the length of a period.", "example": "We have known about the issue for two weeks."},
+      {"front": "write → wrote → written", "back": "Use wrote for the past simple and written after have.", "example": "I have written the summary already."}
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Keep the listener with you",
+    "topic": "Sentence structure",
+    "band": "B1–B2",
+    "brief": "Join a reason, an event, and its result without losing the listener.",
+    "listen": "Although my bus arrived on time, the road was closed. Because we took a longer route, I missed the first ten minutes of the presentation.",
+    "choices": [
+      "The bus was on time, but a longer route made the speaker late.",
+      "The speaker missed the presentation because the bus never arrived.",
+      "The presentation began late because the road was closed."
+    ],
+    "correct": 0,
+    "explain": "Although introduces the contrast. Because introduces the reason for missing the beginning.",
+    "contrast": "“Although the bus came, but I was late” → “Although the bus came, I was late.” Use one contrast marker to link these clauses.",
+    "build": ["Although", "we left early,", "we", "missed", "the first", "session."],
+    "speak": "Tell a colleague why you missed the start of a meeting. Use although for a contrast and because for the reason.",
+    "follow": ["Can you tell the same story in two short sentences?", "What did you do to catch up?"],
+    "exam": "IELTS-style discussion. How can someone explain a delay while still sounding responsible? Give a specific example in 60 seconds.",
+    "hy": "«Although»-ով սկսված հատվածից հետո պետք է նաև գլխավոր նախադասություն։",
+    "cards": [
+      {"front": "although + clause", "back": "Introduce a fact that makes the next result surprising.", "example": "Although I left early, I missed the opening."},
+      {"front": "because + clause", "back": "Give a reason with a subject and verb.", "example": "I was late because the bus took another road."},
+      {"front": "because of + noun phrase", "back": "Give a reason with a noun or noun phrase.", "example": "We changed our route because of the road closure."},
+      {"front": "as a result", "back": "Introduce what happened because of an earlier event.", "example": "The room was full. As a result, we joined by phone."}
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Hand off a project",
+    "topic": "Prepositions",
+    "band": "B2",
+    "brief": "Use the prepositions that go with common workplace verbs and adjectives.",
+    "listen": "I am responsible for the final report. Its release depends on a review, so I explained the delay to the designer and asked for another day.",
+    "choices": [
+      "The designer is responsible for writing the final report.",
+      "A review must happen before the report can be released.",
+      "The speaker asked to release the report before the review."
+    ],
+    "correct": 1,
+    "explain": "Depends on names a requirement. The speaker asked for more time because the review was still needed.",
+    "contrast": "“It depends of the review” → “It depends on the review.” Learn each verb together with its usual preposition.",
+    "build": ["We", "explained", "the delay", "to", "the project", "manager."],
+    "speak": "Hand off a small project to a teammate. Explain who is responsible for what, what the next step depends on, and whom to ask for help.",
+    "follow": ["How would you explain the same dependency to a customer?", "What would you ask the other team for?"],
+    "exam": "TOEFL-style interview practice. Describe how your team divides responsibilities and give one reason it works. Speak for 45 seconds.",
+    "hy": "Հիշիր ամբողջ կապակցությունը՝ «depend on», «responsible for», «explain something to someone»։",
+    "cards": [
+      {"front": "responsible for", "back": "Have a duty or task to manage.", "example": "I am responsible for testing the update."},
+      {"front": "depend on", "back": "Need something else to happen or be available.", "example": "Our schedule depends on the delivery date."},
+      {"front": "explain something to someone", "back": "Explain the thing first, then name the listener with to.", "example": "I explained the change to our designer."},
+      {"front": "ask for", "back": "Request something you need.", "example": "We asked for a little more time."}
+    ]
+  },
+  {
+    "id": 6,
+    "title": "Read between the lines",
+    "topic": "Everyday idioms",
+    "band": "B2",
+    "brief": "Interpret common figurative expressions and paraphrase them in plain English.",
+    "listen": "The new colleague looked nervous, so I told a small joke to break the ice. After that, she joined the conversation and gave us a fresh idea.",
+    "choices": [
+      "The joke interrupted the colleague before she could share her idea.",
+      "The team asked the colleague to explain a joke.",
+      "A joke helped the new colleague feel comfortable enough to speak."
+    ],
+    "correct": 2,
+    "explain": "Break the ice means make the first moments of a social situation more relaxed.",
+    "contrast": "“We are in the same page” → “We are on the same page.” The idiom means we share an understanding.",
+    "build": ["A small", "joke", "helped", "break", "the ice", "before the meeting."],
+    "speak": "Describe a first meeting with someone new. Use one idiom, then explain the same idea in plain language.",
+    "follow": ["When might a joke be the wrong way to start?", "How would you check that you and your listener understand each other?"],
+    "exam": "IELTS-style long turn. Describe someone who makes other people feel welcome. Explain what they do and why it helps. Speak for 60–90 seconds.",
+    "hy": "«Break the ice» նշանակում է մեղմել առաջին պահի լարվածությունը։",
+    "cards": [
+      {"front": "break the ice", "back": "Make people feel more comfortable at the start of an interaction.", "example": "A simple question about the trip broke the ice."},
+      {"front": "on the same page", "back": "Share the same understanding of something.", "example": "Let's check that we are on the same page."},
+      {"front": "get the hang of", "back": "Become able to do something through practice.", "example": "It took me a few days to get the hang of the tool."},
+      {"front": "read between the lines", "back": "Understand a meaning that someone suggests indirectly.", "example": "Reading between the lines, I think she needs more time."}
+    ]
+  },
+  {
+    "id": 7,
+    "title": "Reconstruct a timeline",
+    "topic": "Past aspects",
+    "band": "B2",
+    "brief": "Distinguish an ongoing background event from something that happened earlier.",
+    "listen": "The backup had finished before the lights went out. I was writing the handover note when the room went dark, so the note was the only thing I lost.",
+    "choices": [
+      "The backup was safe, but the speaker lost the note in progress.",
+      "The power cut happened while the backup was still running.",
+      "The handover note was finished before the backup started."
+    ],
+    "correct": 0,
+    "explain": "Had finished puts the backup first. Was writing describes the action in progress during the power cut.",
+    "contrast": "“I was write the note” → “I was writing the note.” After was or were, use the -ing form for an action in progress.",
+    "build": ["The backup", "had finished", "before", "the lights", "went", "out."],
+    "speak": "Describe a time something interrupted your work or your journey. Explain what had already happened and what you were doing at the moment of the interruption.",
+    "follow": ["What happened immediately afterward?", "Could someone follow your timeline without seeing it? Retell it in three sentences."],
+    "exam": "TOEFL-style interview practice. Describe an unexpected interruption and how you handled it. Start with what had already happened.",
+    "hy": "«Had finished»-ը ցույց է տալիս ավելի վաղ ավարտված գործողություն, «was writing»-ը՝ ընթացքի մեջ եղածը։",
+    "cards": [
+      {"front": "had finished", "back": "Use had plus a past participle for an event before another past event.", "example": "The team had finished the test before the call began."},
+      {"front": "was writing", "back": "Use was or were plus an -ing form for an action in progress in the past.", "example": "I was writing a note when my phone rang."},
+      {"front": "by the time", "back": "Use a later moment as a reference point for an earlier action.", "example": "By the time I arrived, the shop had closed."},
+      {"front": "take → took → taken", "back": "Use taken after had or have.", "example": "We had taken a screenshot before the message disappeared."}
+    ]
+  },
+  {
+    "id": 8,
+    "title": "Make a backup plan",
+    "topic": "First and second conditionals",
+    "band": "B2",
+    "brief": "Use different conditional forms for a realistic plan and an imagined alternative.",
+    "listen": "If the train is canceled tonight, I will take the bus. If I lived closer to the office, I would walk, but the trip is too long from my home.",
+    "choices": [
+      "The speaker already walks to the office every day.",
+      "The bus is a real backup plan, while walking is an imagined alternative.",
+      "The speaker will move closer if the train is canceled."
+    ],
+    "correct": 1,
+    "explain": "If plus present simple describes a real possibility here. If plus past simple introduces a hypothetical situation.",
+    "contrast": "“If the train will be late, I will call” → “If the train is late, I will call.” Use the present simple in this future condition.",
+    "build": ["If", "the train", "is late,", "I", "will", "call you."],
+    "speak": "Explain a realistic backup plan for tomorrow. Then describe what you would do if you had a completely free day.",
+    "follow": ["What will you do if your first backup plan fails?", "What would you change if travel time did not matter?"],
+    "exam": "IELTS-style discussion. If cities offered more frequent public transport, how might people's habits change? Give one example in 60 seconds.",
+    "hy": "Իրական հնարավորության համար ասա «if it rains, I’ll stay», իսկ ենթադրության դեպքում՝ «if I lived closer, I would walk»։",
+    "cards": [
+      {"front": "if + present, will + verb", "back": "Give a likely or possible future condition and its result.", "example": "If the bus arrives early, I will meet you at the door."},
+      {"front": "if + past, would + verb", "back": "Imagine a different present or future situation.", "example": "If I owned a bicycle, I would ride to work."},
+      {"front": "unless", "back": "Introduce an exception, often with the meaning if not.", "example": "I will take the bus unless the train arrives first."},
+      {"front": "in case", "back": "Explain a precaution taken before something might happen.", "example": "I packed a charger in case my phone ran out of power."}
+    ]
+  },
+  {
+    "id": 9,
+    "title": "Choose the right verb form",
+    "topic": "Gerunds and infinitives",
+    "band": "B2",
+    "brief": "Use an -ing form or a to-infinitive according to the meaning and the main verb.",
+    "listen": "During the rehearsal I stopped to answer a call. When I came back, I kept practicing and decided to shorten my introduction.",
+    "choices": [
+      "The speaker stopped answering calls so the rehearsal could continue.",
+      "The speaker decided to remove the introduction before the rehearsal.",
+      "The speaker paused the rehearsal for a call and later shortened the introduction."
+    ],
+    "correct": 2,
+    "explain": "Stopped to answer gives the purpose of a pause. Kept practicing means the practice continued.",
+    "contrast": "“We decided changing the order” → “We decided to change the order.” Decide takes a to-infinitive.",
+    "build": ["She", "suggested", "moving", "the example", "to", "the beginning."],
+    "speak": "Describe how you prepare for a presentation. Say what you enjoy doing, what you decided to change, and what you avoid doing.",
+    "follow": ["What would you suggest changing in a long talk?", "Explain the difference between stopping to check a note and stopping checking your notes."],
+    "exam": "TOEFL-style interview practice. Which speaking habit did you decide to change, and how did you practice it? Speak for 45 seconds.",
+    "hy": "Հիշիր ձևերը՝ «decide to do», «suggest doing», «avoid doing»։",
+    "cards": [
+      {"front": "decide to do", "back": "Follow decide with to and the base form of the next verb.", "example": "I decided to shorten the introduction."},
+      {"front": "suggest doing", "back": "Use an -ing form after suggest when proposing an activity.", "example": "She suggested checking the figures again."},
+      {"front": "avoid doing", "back": "Use an -ing form for an activity you deliberately stay away from.", "example": "I avoid reading every word from the screen."},
+      {"front": "stop to do / stop doing", "back": "Stop to do means pause for a purpose. Stop doing means end the activity.", "example": "I stopped typing to answer the phone."}
+    ]
+  },
+  {
+    "id": 10,
+    "title": "Explain work in progress",
+    "topic": "Perfect and continuous forms",
+    "band": "B2–C1",
+    "brief": "Choose a result-focused form or an activity-focused form for a precise progress update.",
+    "listen": "We have been reviewing support tickets all morning. We have closed six, but more keep arriving. By Friday, we expect to have reviewed the whole batch.",
+    "choices": [
+      "The review has continued all morning, and six tickets are already closed.",
+      "The team will start reviewing six tickets on Friday.",
+      "The team completed every ticket before the morning began."
+    ],
+    "correct": 0,
+    "explain": "Have been reviewing highlights the ongoing activity. Have closed six identifies a completed result.",
+    "contrast": "“We have been close six tickets” → “We have closed six tickets.” To describe the activity instead, say “We have been closing tickets all morning.”",
+    "build": ["We", "have been", "reviewing", "the requests", "all", "morning."],
+    "speak": "Give a progress update with one measurable result and one ongoing activity. Explain what you expect to have finished by a deadline.",
+    "follow": ["What has been slowing you down?", "How would your update change if the result mattered more than the effort?"],
+    "exam": "IELTS-style long turn. Describe a long project you have been working on. Explain what you have achieved, what is ongoing, and what comes next.",
+    "hy": "«Have been doing»-ը շեշտում է ընթացքը, իսկ «have completed six»-ը՝ չափելի արդյունքը։",
+    "cards": [
+      {"front": "have been working", "back": "Emphasize activity over a period leading up to now.", "example": "We have been working on the report since breakfast."},
+      {"front": "have completed", "back": "Emphasize a result achieved by now.", "example": "We have completed the first three checks."},
+      {"front": "by Friday", "back": "At or before a deadline.", "example": "We expect to have finished the review by Friday."},
+      {"front": "will have finished", "back": "Describe a result expected to be complete by a future point.", "example": "By noon tomorrow, we will have finished the final test."}
+    ]
+  },
+  {
+    "id": 11,
+    "title": "Reflect on a past decision",
+    "topic": "Third and mixed conditionals",
+    "band": "B2–C1",
+    "brief": "Compare an imagined past outcome with the present consequence of a past choice.",
+    "listen": "If we had documented that decision, the new team would understand the design today. We did not write it down, so they are piecing the story together now.",
+    "choices": [
+      "The new team wrote down the original decision and now understands it.",
+      "An earlier lack of documentation makes the design hard to understand today.",
+      "The design will be documented only if the new team changes it."
+    ],
+    "correct": 1,
+    "explain": "Had documented imagines a different past. Would understand today gives its imagined present result.",
+    "contrast": "“If we would have saved the notes” → “If we had saved the notes.” In a standard past counterfactual, use had plus the past participle in the if-clause.",
+    "build": ["If", "we had saved", "the notes,", "we", "would understand", "the decision", "today."],
+    "speak": "Choose a past decision at work or in everyday life. Imagine a different past result, then a different situation today. Make the two time frames clear.",
+    "follow": ["What would have happened that day if you had acted sooner?", "What would be different now if you had made the other choice?"],
+    "exam": "TOEFL-style interview practice. Describe a lesson you learned too late. Explain how your present routine would be different if you had learned it earlier.",
+    "hy": "Խառը պայմանականում անցյալի ենթադրությունը կարող է ունենալ ներկա արդյունք՝ «If I had…, I would … now»։",
+    "cards": [
+      {"front": "if we had known", "back": "Imagine having information in the past that you did not actually have.", "example": "If we had known about the closure, we would have left earlier."},
+      {"front": "would have + participle", "back": "Describe an imagined past result.", "example": "With a clearer map, we would have found the station."},
+      {"front": "would + verb + now", "back": "Describe an imagined present result.", "example": "If I had kept the receipt, I would know the price now."},
+      {"front": "piece together", "back": "Combine clues to understand the whole story.", "example": "We pieced together the timeline from old messages."}
+    ]
+  },
+  {
+    "id": 12,
+    "title": "Defend a recommendation",
+    "topic": "Presentation and persuasion",
+    "band": "C1 practice",
+    "brief": "State a recommendation, acknowledge an objection, and end with a clear decision rule.",
+    "listen": "A smaller trial would reach fewer people, but it would let us test the idea cheaply. I recommend starting small and expanding only if the results justify the cost.",
+    "choices": [
+      "The speaker wants a full launch because reaching more people is always cheaper.",
+      "The speaker wants to stop the project because a trial would reach too few people.",
+      "The speaker favors a small trial and would expand it if the evidence supports the expense."
+    ],
+    "correct": 2,
+    "explain": "The speaker acknowledges limited reach, then explains when a wider launch would be worth its cost.",
+    "contrast": "“Despite it costs more, I recommend it” → “Although it costs more, I recommend it.” Use despite before a noun phrase, as in “despite the higher cost.”",
+    "build": ["I recommend", "starting small", "unless", "new evidence", "supports", "a wider launch."],
+    "speak": "Present a recommendation to a skeptical listener. Give one concrete reason, acknowledge the strongest objection, and say what evidence would change your mind.",
+    "follow": ["How would you rephrase your recommendation for someone outside your field?", "What assumption matters most, and how could you test it?"],
+    "exam": "IELTS-style discussion. Is a quick trial a good way to make every important decision? Give a qualified opinion, a counterexample, and a conclusion in 90 seconds.",
+    "hy": "Նշիր կարծիքդ, ընդունիր մեկ հիմնավոր առարկություն և ասա՝ ինչ փաստ կարող է փոխել կարծիքդ։",
+    "cards": [
+      {"front": "weigh up", "back": "Think carefully about competing advantages and costs.", "example": "We weighed up the cost of a trial against the risk of a full launch."},
+      {"front": "granted", "back": "Acknowledge a fair point before explaining your own position.", "example": "Granted, a smaller trial will reach fewer people."},
+      {"front": "provided that", "back": "Introduce a condition that must be satisfied.", "example": "I support expanding the trial provided that the results improve."},
+      {"front": "a case in point", "back": "A specific example that supports a general claim.", "example": "The neighborhood pilot is a case in point."}
+    ]
+  }
+]
