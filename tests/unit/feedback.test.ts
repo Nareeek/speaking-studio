@@ -15,8 +15,11 @@ describe("rule-based grammar review", () => {
     ["Yesterday I have fixed the form.", "Yesterday I fixed"],
     ["It depends of the review.", "depends on"],
     ["Please explain me the root cause.", "explain the … to me"],
+    ["Could you explain me how it works?", "explain to me how …"],
+    ["Please explain me these results.", "explain these … to me"],
     ["I have stuck in traffic.", "I got stuck"],
     ["I made a homework yesterday.", "did homework"],
+    ["I made a homework in the evening.", "did homework"],
   ])("corrects %s", (text, expected) => {
     expect(corrections(text)).toContain(expected);
   });
@@ -28,7 +31,18 @@ describe("rule-based grammar review", () => {
     "I made a homework planner.",
     "He worked as a software engineer.",
     "It depends on the review.",
+    "It depends of course on the context.", // dictation adds no commas
+    "I made a research paper.",
+    "They have gone home and we went too.",
+    "I didn't want to stop.",
+    "Last year I worked there.",
+    "She doesn't like it and they don't either.",
+    "I found a bug and an unusual user.",
+    "I was late because of the traffic.",
+    "The reason was that we had no time.",
+    "We discussed the plan and talked about the risks.",
     "Could you explain the problem to me?",
+    "Could you explain to me how it works?",
   ])("leaves correct English alone: %s", (text) => {
     expect(corrections(text)).toEqual([]);
   });

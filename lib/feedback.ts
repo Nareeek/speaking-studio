@@ -12,10 +12,10 @@ const rules: Rule[] = [
   { skill: "Grammar", pattern: /\b(an) (bug|test|fix|user|team|meeting)\b/i, substitute: "", advice: "Use “a” before a consonant sound, including the first sound in “user.”", tag: "Articles" },
   { skill: "Sentence structure", pattern: /\bbecause of (the|my|our) (\w+) (?:was|were|had)\b/i, substitute: "", advice: "Introduce a full clause with “because.” Use “because of” before a noun phrase.", tag: "Linking ideas" },
   { skill: "Sentence structure", pattern: /\bthe reason (?:is|was) because\b/i, substitute: "the reason was that", advice: "After “the reason was,” use “that” to introduce your explanation.", tag: "Linking ideas" },
-  { skill: "Vocabulary", pattern: /\bexplain me (the|this|that|your|my|a|an)\b/i, substitute: "", advice: "Explain something to someone. The thing you explain comes first.", tag: "Verb and preposition combinations" },
+  { skill: "Vocabulary", pattern: /\bexplain me (the|this|that|these|those|your|my|our|his|her|its|their|a|an|how|why|what|where|who|which)\b/i, substitute: "", advice: "Explain something to someone. The thing you explain comes first.", tag: "Verb and preposition combinations" },
   { skill: "Vocabulary", pattern: /\bdiscuss about\b/i, substitute: "discuss", advice: "“Discuss” takes a direct object, as in “discuss the issue.”", tag: "Verb and preposition combinations" },
-  { skill: "Vocabulary", pattern: /\bdepend(s|ed)? of\b/i, substitute: "", advice: "The usual combination is “depend on.”", tag: "Verb and preposition combinations" },
-  { skill: "Vocabulary", pattern: /\b(make|made) a (research|homework)\b(?=\s*(?:[.,!?;]|$)|\s+(?:on|about|for|with|and|yesterday|today|last)\b)/i, substitute: "", advice: "Use “do research” or “do homework.” Both nouns are uncountable here.", tag: "Natural word combinations" },
+  { skill: "Vocabulary", pattern: /\bdepend(s|ed)? of\b(?! course\b)/i, substitute: "", advice: "The usual combination is “depend on.”", tag: "Verb and preposition combinations" },
+  { skill: "Vocabulary", pattern: /\b(make|made) a (research|homework)\b(?=\s*(?:[.,!?;]|$)|\s+(?:on|about|for|with|and|in|at|before|after|yesterday|today|last|this)\b)/i, substitute: "", advice: "Use “do research” or “do homework.” Both nouns are uncountable here.", tag: "Natural word combinations" },
 ];
 
 const baseForm: Record<string,string> = { went:"go", saw:"see", found:"find", fixed:"fix", knew:"know", wanted:"want", thought:"think", checked:"check", made:"make" };
@@ -38,7 +38,9 @@ export function review(text: string, lesson: Lesson, stage: number, withAudio: b
     if (baseForm[match[1]?.toLowerCase()]) corrected = "didn’t " + baseForm[match[1].toLowerCase()];
     if (/ don't/i.test(original)) corrected = original.replace(/don't/i, "doesn’t");
     if (/ doesn't/i.test(original)) corrected = original.replace(/doesn't/i, "don’t");
-    if (/^explain me /i.test(original)) corrected = `explain ${match[1]} … to me`;
+    if (/^explain me /i.test(original)) corrected = /^(?:how|why|what|where|who|which)$/i.test(match[1])
+      ? `explain to me ${match[1]} …`
+      : `explain ${match[1]} … to me`;
     if (/^depend/i.test(original)) corrected = original.replace(/of$/i, "on");
     if (match[2] && rule.tag === "Articles") corrected = "a " + match[2];
     if (/^because of /i.test(original)) corrected = original.replace(/because of /i, "because ");
