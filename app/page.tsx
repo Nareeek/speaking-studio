@@ -14,7 +14,14 @@ import {
   type Run,
   type Unit,
 } from "@/lib/game";
-import { yerevanDate, lessonFor, type Snapshot } from "@/lib/practice";
+import {
+  loadAccount,
+  saveToAccount,
+  unsentLessons,
+  keepUnsent,
+  dropUnsent,
+} from "@/lib/account";
+import { yerevanDate, lessonFor } from "@/lib/practice";
 import { review } from "@/lib/feedback";
 import { Voice, Timer } from "./voice";
 import "./journey.css";
@@ -452,15 +459,6 @@ function Quest({
     </article>
   );
 }
-async function loadAccount(): Promise<Snapshot | "guest" | "unavailable"> {
-  try {
-    const r = await fetch("/api/studio", { cache: "no-store" });
-    if (r.status === 401) return "guest";
-    return r.ok ? ((await r.json()) as Snapshot) : "unavailable";
-  } catch {
-    return "unavailable";
-  }
-}
 export default function Home() {
   const [tab, view] = useState("Journey"),
     [game, setGame] = useState<Game>(fresh),
@@ -477,17 +475,20 @@ export default function Home() {
     [notice, tell] = useState(""),
     [guest, local] = useState<Game>(),
     [guestMode, switchGuest] = useState(false),
-    [cloudDown, setCloudDown] = useState(false);
+    [cloudDown, setCloudDown] = useState(false),
+    [unsent, setUnsent] = useState<Run[]>([]);
   useEffect(() => {
     theme(localStorage.getItem("theme") !== "light");
     Promise.all([
       loadEngine(),
       loadAccount(),
       dbLocal<Game>("game").catch(() => undefined),
+      unsentLessons().catch(() => []),
     ])
-      .then(([e, saved, g]) => {
+      .then(([e, saved, g, waiting]) => {
         eng(e);
         local(g);
+        setUnsent(waiting);
         if (typeof saved === "object") {
           sign(true);
           revision(saved.revision);
@@ -525,8 +526,6 @@ export default function Home() {
     select(u);
     go("Lesson");
   }
-  // `change` describes the edit instead of its result, so it can be applied
-  // again to newer progress when another tab or device saved first.
   async function save(
     change: (current: Game) => Game,
     run?: Run,
@@ -537,35 +536,18 @@ export default function Home() {
     error("");
     try {
       if (account && !guestMode) {
-        const post = async (base: Game, revision: number) => {
-          const action = run
-            ? { type: "quest", run, revision }
-            : {
-                type: "profile",
-                profile: { ...change(base), runs: undefined },
-                revision,
-              };
-          const form = new FormData();
-          form.set("action", JSON.stringify(action));
-          if (blob) form.set("audio", blob, "take");
-          return fetch("/api/studio", { method: "POST", body: form });
-        };
-        let r = await post(game, rev);
-        if (r.status === 409) {
-          const latest = await loadAccount();
-          if (typeof latest !== "object")
-            throw Error("Could not reach your account. Try again.");
-          r = await post(latest.state.game ?? fresh, latest.revision);
-        }
-        const data = (await r.json().catch(() => ({}))) as Snapshot & {
-          error?: string;
-        };
-        if (!r.ok) throw Error(data.error ?? "Could not save. Try again.");
+        const data = await saveToAccount(
+          { game, revision: rev },
+          change,
+          run,
+          blob,
+        );
         revision(data.revision);
         setGame(data.state.game!);
       } else {
         const next = change(game);
         if (run && blob) await dbLocal(run.id, blob);
+        if (run && cloudDown) await keepUnsent(run);
         await dbLocal("game", next);
         setGame(next);
         local(next);
@@ -578,6 +560,33 @@ export default function Home() {
           : "Save failed. Check available storage.",
       );
       return false;
+    } finally {
+      lock(false);
+    }
+  }
+  async function sendUnsent() {
+    if (busy) return;
+    lock(true);
+    error("");
+    try {
+      let current = { game, revision: rev };
+      for (const run of unsent) {
+        const blob =
+          run.media === "none" ? undefined : await dbLocal<Blob>(run.id);
+        const data = await saveToAccount(
+          current,
+          (g) => g,
+          blob ? run : { ...run, media: "none" },
+          blob,
+        );
+        current = { game: data.state.game!, revision: data.revision };
+        revision(current.revision);
+        setGame(current.game);
+        setUnsent(await dropUnsent([run.id]));
+      }
+      tell("Your lessons are now in your account.");
+    } catch (e) {
+      error(e instanceof Error ? e.message : "Could not save. Try again.");
     } finally {
       lock(false);
     }
@@ -630,9 +639,31 @@ export default function Home() {
         )}
         {cloudDown && (
           <p className="panel" role="status">
-            Your account could not be loaded. You can keep practising, and new
-            progress is saved in this browser only.{" "}
+            Your account could not be loaded, so you see this browser’s progress.
+            You can keep practising. Lessons you finish now can be added to your
+            account when it is back. Flashcard reviews stay in this browser.{" "}
             <button onClick={() => location.reload()}>Try again</button>
+          </p>
+        )}
+        {account && !guestMode && unsent.length > 0 && (
+          <p className="panel" role="status">
+            {unsent.length === 1
+              ? "1 lesson was finished here while the account was unavailable. "
+              : unsent.length +
+                " lessons were finished here while the account was unavailable. "}
+            If they are yours, add them to your account. They will count for
+            today.{" "}
+            <button disabled={busy} onClick={sendUnsent}>
+              Add to my account
+            </button>{" "}
+            <button
+              disabled={busy}
+              onClick={async () =>
+                setUnsent(await dropUnsent(unsent.map((r) => r.id)))
+              }
+            >
+              Not mine
+            </button>
           </p>
         )}
         {notice && (
