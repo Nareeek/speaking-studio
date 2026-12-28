@@ -28,6 +28,28 @@ describe("flashcard scheduling", () => {
     });
   });
 
+  it("brings a card closer when it is hard before its due date", () => {
+    let card = { due: day(today, 120), count: 7 };
+    const waits: number[] = [];
+    for (let i = 0; i < 8; i++) {
+      const result = rateCard(card, 1, today, reviewDays);
+      expect(result.card.due <= card.due).toBe(true);
+      expect(result.card.count).toBeGreaterThan(0);
+      if (result.scheduled) waits.push(result.days);
+      card = result.card;
+    }
+    expect(waits).toEqual([30, 14, 7, 3, 1]);
+  });
+
+  it("does not move a card that is already due sooner than the hard interval", () => {
+    const card = { due: day(today, 1), count: 5 };
+    expect(rateCard(card, 1, today, reviewDays)).toEqual({
+      card,
+      days: 0,
+      scheduled: false,
+    });
+  });
+
   it("resets a forgotten card even before its due date", () => {
     const card = { due: day(today, 30), count: 4 };
     expect(rateCard(card, 0, today, reviewDays).card).toEqual({

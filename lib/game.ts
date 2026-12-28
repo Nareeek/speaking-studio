@@ -58,6 +58,8 @@ type CardState = Game["cards"][string];
  * Early reviews are extra practice: without this check, repeating a card in one
  * sitting pushed its next review out to 120 days with no evidence of retention.
  * "Again" always resets the card, because forgetting is evidence at any time.
+ * An early "Hard" steps back one interval, because struggling is evidence too.
+ * It can only bring the review closer, never push it away.
  */
 export function rateCard(
   previous: CardState | undefined,
@@ -65,8 +67,14 @@ export function rateCard(
   today: string,
   reviewDays: (successes: number, rating: number) => number,
 ): { card: CardState; days: number; scheduled: boolean } {
-  if (previous && rating > 0 && previous.due > today)
-    return { card: previous, days: 0, scheduled: false };
+  if (previous && rating > 0 && previous.due > today) {
+    const count = Math.max(previous.count - 1, 1),
+      days = reviewDays(count - 1, 1),
+      due = day(today, days);
+    return rating === 1 && due < previous.due
+      ? { card: { due, count }, days, scheduled: true }
+      : { card: previous, days: 0, scheduled: false };
+  }
   const successes = previous?.count ?? 0,
     days = reviewDays(successes, rating);
   return {
