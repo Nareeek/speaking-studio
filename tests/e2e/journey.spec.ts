@@ -18,6 +18,19 @@ test.beforeEach(() => {
   user = randomUUID();
 });
 
+const account = async (page: Page) => {
+  const response = await page.request.get("/api/studio", {
+    headers: { "oai-authenticated-user-id": user },
+  });
+  return (await response.json()).state.game;
+};
+const rateFirstCard = async (page: Page, rating: string) => {
+  await page.getByRole("button", { name: "Flashcards", exact: true }).click();
+  await page.locator("button.face").click();
+  await page.getByRole("button", { name: rating }).click();
+  await expect(page.getByText(/Next review in/)).toBeVisible();
+};
+
 async function playLesson(page: Page, { record = false } = {}) {
   await page.getByRole("button", { name: "Start lesson" }).click();
   await page.getByRole("button", { name: lesson.choices[lesson.correct] }).click();
@@ -64,15 +77,39 @@ test("a guest finishes a lesson and keeps the recording after a reload", async (
     .toBeGreaterThan(0);
 });
 
-test("practice stays available when the account service fails", async ({ page }) => {
-  await page.route("**/api/studio", (route) => route.fulfill({ status: 500, body: "" }));
+test("a lesson finished while the account is down can be added to it later", async ({ page }) => {
+  await signIn(page);
+  let down = true;
+  await page.route("**/api/studio", (route) =>
+    down ? route.fulfill({ status: 500, body: "" }) : route.fallback(),
+  );
   await page.goto("/");
   await expect(page.getByText("Your account could not be loaded")).toBeVisible();
-  await playLesson(page);
+  await playLesson(page, { record: true });
   await expect(page.getByText("Lesson passed!")).toBeVisible();
+
+  down = false;
+  await page.reload();
+  await expect(page.getByText("0 of 12 passed")).toBeVisible();
+  // Nothing is sent until the learner asks: the browser may be shared.
+  await expect(page.getByText("1 lesson was finished here")).toBeVisible();
+  expect(await account(page)).toBeUndefined();
+  await page.getByRole("button", { name: "Add to my account" }).click();
+  await expect(page.getByText("Your lessons are now in your account.")).toBeVisible();
+  await expect(page.getByText("1 of 12 passed")).toBeVisible();
+  await page.reload();
+  await expect(page.getByText("1 of 12 passed")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Add to my account" })).toBeHidden();
+
+  const { runs } = await account(page);
+  expect(runs).toHaveLength(1);
+  const recording = await page.request.get("/api/audio?id=" + runs[0].id, {
+    headers: { "oai-authenticated-user-id": user },
+  });
+  expect(recording.status()).toBe(200);
 });
 
-test("a lesson saves even when another tab saved first", async ({ page, context }) => {
+test("a lesson and its recording save even when another tab saved first", async ({ page, context }) => {
   await signIn(page);
   await page.goto("/");
   await expect(page.getByText("Saved to your account")).toBeVisible();
@@ -85,11 +122,38 @@ test("a lesson saves even when another tab saved first", async ({ page, context 
   await other.getByRole("button", { name: "Save hero" }).click();
   await expect(other.getByText("Hero saved.")).toBeVisible();
 
-  await playLesson(page);
+  await playLesson(page, { record: true });
   await expect(page.getByText("Lesson passed!")).toBeVisible();
   await page.reload();
   await expect(page.getByText("1 of 12 passed")).toBeVisible();
   await expect(page.getByText("Second tab")).toBeVisible();
+
+  const { runs } = await account(page);
+  const recording = await page.request.get("/api/audio?id=" + runs[0].id, {
+    headers: { "oai-authenticated-user-id": user },
+  });
+  expect((await recording.body()).length).toBeGreaterThan(1000);
+});
+
+test("a flashcard rating keeps what another tab saved first", async ({ page, context }) => {
+  await signIn(page);
+  await page.goto("/");
+  await expect(page.getByText("Saved to your account")).toBeVisible();
+  const other = await context.newPage();
+  await signIn(other);
+  await other.goto("/");
+  await rateFirstCard(other, "Easy");
+  await other.getByRole("button", { name: "Hero", exact: true }).click();
+  await other.getByLabel("Hero name").fill("Second tab");
+  await other.getByRole("button", { name: "Save hero" }).click();
+  await expect(other.getByText("Hero saved.")).toBeVisible();
+
+  // The stale tab rates the same card, then the next one.
+  await rateFirstCard(page, "Easy");
+  await rateFirstCard(page, "Easy");
+  const game = await account(page);
+  expect(game.name).toBe("Second tab");
+  expect(Object.keys(game.cards)).toHaveLength(2);
 });
 
 test("repeating a flashcard does not push its next review further away", async ({ page }) => {
