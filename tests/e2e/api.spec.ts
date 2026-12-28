@@ -7,6 +7,8 @@ const as = (user: string, extra: Record<string, string> = {}) => ({
   origin,
   ...extra,
 });
+// Requests that are refused before the server reads them carry no body here. An
+// unread body makes the local Wrangler proxy answer the next POST with a 503.
 const lesson = (id: string, media = "none") => ({
   type: "quest",
   revision: 0,
@@ -27,10 +29,7 @@ const read = async (request: APIRequestContext, user: string) =>
 test("requests without an identity are refused", async ({ request }) => {
   expect((await request.get("/api/studio")).status()).toBe(401);
   expect((await request.get("/api/audio?id=" + randomUUID())).status()).toBe(401);
-  const save = await request.post("/api/studio", {
-    headers: { origin },
-    data: lesson(randomUUID()),
-  });
+  const save = await request.post("/api/studio", { headers: { origin } });
   expect(save.status()).toBe(401);
 });
 
@@ -79,7 +78,7 @@ test("other sites cannot save on a learner's behalf", async ({ request }) => {
     as(user, { origin: "https://example.com" }),
     as(user, { "sec-fetch-site": "cross-site" }),
   ]) {
-    const save = await request.post("/api/studio", { headers, data: lesson(randomUUID()) });
+    const save = await request.post("/api/studio", { headers });
     expect(save.status()).toBe(403);
   }
   expect((await read(request, user)).revision).toBe(0);

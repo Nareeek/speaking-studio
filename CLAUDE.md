@@ -3,7 +3,7 @@
 Read `docs/CURRENT_STATE.md` before changing anything, and update it when a change makes it wrong.
 
 - `app/page.tsx` is the main game. `app/studio.tsx` is a separate, older speaking lab at `/practice`, with its own lessons in `lib/practice.ts`.
-- `app/api/` is the server. All of a user's progress is one JSON document in D1, guarded by a revision number. Recordings are in R2.
+- `app/api/` is the server. `lib/account.ts` is how the main game loads and saves an account. All of a user's progress is one JSON document in D1, guarded by a revision number. Recordings are in R2.
 - Guest progress lives in IndexedDB and never reaches the server.
 - `public/engine/` holds small Rust and C++ modules. The `.wasm` files are committed, so rebuild and commit them when the source changes.
 - `scripts/`, `.openai/`, `worker/` and `lib/connector*` come from the OpenAI Sites template. Sites needs them, so change them only on purpose.
